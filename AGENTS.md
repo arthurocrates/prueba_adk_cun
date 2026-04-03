@@ -2,281 +2,159 @@
 
 ## Proposito
 
-Este documento define reglas para agentes de codigo que trabajen en este repositorio.
-El objetivo es mantener cambios pequenos, seguros, reproducibles y faciles de revisar.
+Este archivo define reglas operativas para agentes de codigo que trabajen en este
+repositorio. El objetivo es mantener cambios pequenos, seguros y faciles de revisar.
 
-## Idioma oficial del proyecto
+## Alcance del repositorio
 
-- Idioma obligatorio para comunicacion, documentacion y comentarios de codigo: **español**.
-- Respuestas a usuarios, reportes de cambios, mensajes en PR y notas tecnicas: en español.
-- Excepcion: nombres tecnicos (frameworks, comandos, APIs, clases) pueden mantenerse en ingles.
-- Si se agrega texto visible al usuario en la app/agente, redactarlo en espanol neutro.
+- Proyecto ADK en Python orientado a analisis sanitario urbano.
+- Modulo principal en `testo/agent.py`.
+- Skill local en `testo/skills/alerta-epidemiologica/`.
+- Documentacion base en `README.md`.
 
-## Estado actual del repositorio
+## Estructura relevante
 
-- Codigo principal en `testo/`.
-- Definicion del agente ADK en `testo/agent.py`.
-- Entrada de paquete en `testo/__init__.py`.
-- Artefactos locales en `.adk/` y `testo/.adk/`.
-- Cache de Python en `__pycache__/`.
-- Proyecto minimo: aun no hay configuracion completa de build/lint/tests.
+- `README.md`: instalacion, uso y comandos principales.
+- `AGENTS.md`: politicas para agentes.
+- `.env.example`: variables de entorno esperadas.
+- `testo/__init__.py`: entrada del paquete.
+- `testo/agent.py`: definicion de `root_agent` y toolsets.
+- `testo/skills/alerta-epidemiologica/SKILL.md`: flujo de skill.
+- `testo/skills/alerta-epidemiologica/references/criterios_riesgo.md`: criterios de riesgo.
 
 ## Reglas Cursor y Copilot
 
-- No existe `.cursorrules` en este repositorio.
-- No existe carpeta `.cursor/rules/` en este repositorio.
-- No existe `.github/copilot-instructions.md` en este repositorio.
-- Si estos archivos aparecen en el futuro, se consideran politicas obligatorias adicionales.
+Estado actual (verificado en este repo):
+
+- No existe `.cursorrules`.
+- No existe `.cursor/rules/`.
+- No existe `.github/copilot-instructions.md`.
+
+Si alguno aparece en el futuro, se considera politica obligatoria adicional y debe
+respetarse junto con este documento.
 
 ## Prioridad de instrucciones
 
-1. Solicitud directa del usuario.
-2. Este archivo `AGENTS.md`.
-3. Convenciones existentes del codigo.
-4. Buenas practicas estandar de Python/ADK.
+1. Solicitud explicita del usuario.
+2. Reglas de seguridad y plataforma de ejecucion.
+3. Este `AGENTS.md`.
+4. Convenciones ya presentes en el codigo.
+5. Buenas practicas estandar de Python y ADK.
 
-## Regla obligatoria de documentacion ADK
+## Entorno y setup
 
-- Antes de planear o implementar cualquier cambio de ADK, es **obligatorio** consultar documentacion ADK vigente.
-- Consulta minima obligatoria:
-  - Referencia tecnica local cargada via skill/herramienta ADK (por ejemplo, `adk-cheatsheet`).
-    - Indice oficial: `https://google.github.io/adk-docs/llms.txt`
-- No iniciar plan de trabajo ni escribir codigo ADK sin esa consulta previa.
-- Si hay conflicto entre memoria previa y documentacion actual, prevalece la documentacion ADK mas reciente.
+- Version de Python objetivo: 3.10 o superior.
+- Gestor recomendado: `uv`.
+- Instalar dependencias: `uv sync`.
+- Configurar variables en `.env` segun `.env.example`.
 
-## Entorno recomendado
+Variables de entorno observadas como necesarias para `testo/agent.py`:
 
-- Preferir `uv` para ejecutar comandos Python.
-- Mantener comandos reproducibles y explicitos.
-- No depender de estado global del sistema.
+- `SUPABASE_PROJECT_REF`
+- `SUPABASE_ACCESS_TOKEN`
+- `GOOGLE_API_KEY` (segun modo de autenticacion)
 
-## Comandos de instalacion
+## Comandos de ejecucion del agente
 
-Si existe `pyproject.toml`:
+- Playground web local: `uv run adk web .`
+- Chat por CLI: `uv run adk run testo`
+- API server local: `uv run adk api_server .`
 
-- `uv sync`
+## Build, lint y tests
 
-Fallback general si no hay `uv`:
+Usar preferentemente comandos con `uv run`.
 
-- `python -m venv .venv`
-- `source .venv/bin/activate`
-- `pip install -r requirements.txt` (si existe)
+### Build / verificacion rapida
 
-## Comandos de build / verificacion
+- Compilar sintaxis del modulo principal: `uv run python -m compileall testo`
 
-- Compilacion rapida de sintaxis:
-  - `uv run python -m compileall testo`
-  - fallback: `python -m compileall testo`
+### Lint
 
-- Playground ADK local:
-  - `uv run adk web .`
-  - fallback: `adk web .`
-
-- Chat por CLI del agente:
-  - `uv run adk run testo`
-  - fallback: `adk run testo`
-
-- API local del runtime (FastAPI):
-  - `uv run adk api_server .`
-  - fallback: `adk api_server .`
-
-## Comandos de lint y formato
-
-- Lint:
-  - `uv run ruff check .`
-  - fallback: `ruff check .`
-
-- Formato:
-  - `uv run ruff format .`
-  - fallback: `ruff format .`
-
-## Comandos de tests
-
-- Suite completa:
-  - `uv run pytest`
-  - fallback: `pytest`
-
-- Un solo archivo de test:
-  - `uv run pytest tests/test_example.py`
-  - fallback: `pytest tests/test_example.py`
-
-- Un solo test especifico:
-  - `uv run pytest tests/test_example.py::test_caso_especifico`
-  - fallback: `pytest tests/test_example.py::test_caso_especifico`
-
-- Filtrar por expresion:
-  - `uv run pytest -k "palabra_clave"`
-  - fallback: `pytest -k "palabra_clave"`
-
-- Modo debug rapido:
-  - `uv run pytest -x -vv`
-  - fallback: `pytest -x -vv`
-
-## Evaluacion ADK
-
-- Para validar comportamiento del agente usar playground local.
-- Si existen evalsets, correr `adk eval`:
-  - `uv run adk eval <agent_dir> <evalset>`
-- No afirmar validacion funcional sin ejecutar al menos una verificacion relevante.
-
-## Referencias ADK usadas para este archivo
-
-- Indice oficial de docs ADK: `https://google.github.io/adk-docs/llms.txt`.
-- Referencia CLI/runtimes: secciones de `adk web`, `adk run`, `adk api_server`, `adk eval`.
-- Cheatsheet Python ADK: agentes, tools, sesiones, callbacks, evaluacion y patrones de import.
-
-## Convenciones ADK especificas
-
-- Mantener un `root_agent` claro en `testo/agent.py`.
-- Definir `description` util en cada agente para mejorar delegacion en multiagente.
-- Si se usan `sub_agents`, preferir fabricas (`create_xxx()`) para evitar errores de parent.
-- En `SequentialAgent`, usar `output_key` para compartir datos entre pasos.
-- En `ParallelAgent`, usar `output_key` distintos para evitar condiciones de carrera.
-- Recordar que `output_schema` desactiva tool calling y delegacion en ese agente.
-
-## Importaciones ADK (regla de precision)
-
-- Import correcto de herramientas builtin (instancia):
-  - `from google.adk.tools.load_web_page import load_web_page`
-- Import incorrecto (modulo, no tool):
-  - `from google.adk.tools import load_web_page`
-- Pasar tools como instancia directa: `tools=[load_web_page]`.
-
-## Modelos y configuracion de entorno (ADK)
-
-- No cambiar el `model` existente salvo solicitud explicita del usuario.
-- Para agentes nuevos, preferir serie Gemini 3 segun disponibilidad del entorno.
-- Si hay error de disponibilidad del modelo, revisar primero configuracion de ubicacion.
-- Variables comunes segun modo de uso:
-  - `GOOGLE_GENAI_USE_VERTEXAI`
-  - `GOOGLE_CLOUD_PROJECT`
-  - `GOOGLE_CLOUD_LOCATION`
-  - `GOOGLE_API_KEY` (modo API key)
-
-## Sesiones, estado y memoria
-
-- Usar `session.state` para datos transitorios de la conversacion.
-- Persistir salida relevante con `output_key` cuando aplique.
-- No asumir persistencia global fuera de la sesion si no esta implementada.
-- Cuando una tarea dependa de contexto largo, preferir estrategias de compactacion/resumen.
-
-## Debug y diagnostico ADK
-
-- Si un comando ADK falla repetidamente, detener reintentos y corregir causa raiz.
-- Para inspeccionar internals instalados de ADK:
-  - `uv run python -c "import google.adk; print(google.adk.__path__[0])"`
-- Revisar paquetes fuente de ADK con busqueda dirigida antes de aplicar workarounds.
-
-## Estructura recomendada para escalar el repo
-
-- `testo/agent.py` para definicion del agente raiz.
-- `testo/tools.py` para tools custom del dominio.
-- `tests/unit/` para pruebas unitarias.
-- `tests/integration/` para flujos con runtime.
-- `tests/eval/` para evalsets y configuracion de evaluacion.
-
-## Guia de estilo de codigo
-
-### Imports
-
-- Orden obligatorio:
-  1. Libreria estandar
-  2. Terceros
-  3. Modulos locales
-- Evitar imports con `*`.
-- Eliminar imports no usados.
-- Mantener imports explicitos y legibles.
+- Ejecutar lint completo: `uv run ruff check .`
 
 ### Formato
 
+- Formatear repositorio: `uv run ruff format .`
+
+### Tests
+
+- Suite completa: `uv run pytest`
+- Un archivo: `uv run pytest tests/test_file.py`
+- Un test especifico: `uv run pytest tests/test_file.py::test_name`
+- Filtrado por nombre: `uv run pytest -k "keyword"`
+- Debug rapido: `uv run pytest -x -vv`
+
+Nota: hoy no se observa carpeta `tests/` en el repo. Los comandos de test puntual se
+mantienen como convencion para cuando existan pruebas.
+
+## Convenciones de estilo de codigo
+
+### Imports
+
+- Ordenar imports en 3 bloques: stdlib, terceros, locales.
+- Evitar `from x import *`.
+- Eliminar imports no usados.
+- Preferir imports explicitos y estables.
+
+### Formato y legibilidad
+
 - Seguir PEP 8 y estilo compatible con Ruff.
-- Longitud de linea recomendada: ~88 caracteres.
-- Mantener espaciado consistente y lineas en blanco entre bloques.
-- No reformatear partes no relacionadas con el cambio solicitado.
+- Longitud de linea orientativa: 88 caracteres.
+- Mantener funciones pequenas y con responsabilidad unica.
+- Evitar refactors masivos fuera del alcance solicitado.
 
-### Tipado
+### Tipos
 
-- Agregar type hints en funciones nuevas o modificadas cuando sea razonable.
+- Agregar type hints en funciones nuevas o modificadas.
+- Usar `T | None` para opcionales en Python moderno.
 - Evitar `Any` salvo necesidad real y documentada.
-- Modelar nulos de forma explicita (`T | None`).
-- No romper firmas publicas sin motivo explicito.
 
-### Convenciones de nombres
+### Nombres
 
-- Archivos y modulos: `snake_case`.
-- Funciones y variables: `snake_case`.
+- Archivos, funciones y variables: `snake_case`.
 - Clases: `PascalCase`.
 - Constantes: `UPPER_SNAKE_CASE`.
-- Identificadores de agentes: descriptivos y estables (ej. `root_agent`).
-
-### Diseno de funciones
-
-- Funciones pequenas y de responsabilidad unica.
-- Preferir retornos tempranos para reducir anidacion.
-- Evitar abstracciones prematuras.
-- Extraer helpers cuando aparezca duplicacion real.
+- Mantener `root_agent` como identificador principal del agente raiz.
 
 ### Manejo de errores
 
-- Fallar rapido ante entradas invalidas.
-- Lanzar excepciones especificas, no `Exception` generica.
+- Validar entradas criticas lo antes posible.
+- Lanzar excepciones especificas con mensajes claros.
 - No ocultar errores silenciosamente.
-- Mensajes de error con contexto util para debug.
-- Preservar traceback salvo necesidad clara de transformacion.
+- Preservar contexto del error para facilitar debug.
 
-### Comentarios y documentacion
+### Comentarios y docstrings
 
-- Priorizar codigo claro sobre comentarios extensos.
+- Priorizar codigo claro antes que comentarios largos.
 - Comentar solo decisiones no obvias.
-- Actualizar docstrings/comentarios cuando cambie el comportamiento.
-- Evitar TODOs vagos; si existen, hacerlos accionables.
+- Mantener docstrings alineadas con el comportamiento real.
+
+## Convenciones ADK especificas
+
+- Mantener la definicion de tools en `testo/agent.py` coherente con el entorno.
+- Si se agregan tools MCP, documentar comando/endpoint y requisitos de variables.
+- Si se agregan skills, incluir `SKILL.md` y referencias minimas verificables.
+- No cambiar modelo del agente sin solicitud explicita del usuario.
 
 ## Seguridad y secretos
 
-- Nunca hardcodear claves, tokens o credenciales.
-- Tratar `.env` como informacion sensible.
-- No imprimir secretos en logs, tests o reportes.
-- Asegurar que archivos sensibles esten ignorados por git.
-- Si una clave se expone, rotarla inmediatamente.
+- No hardcodear claves o tokens en codigo.
+- Tratar `.env` y valores de entorno como sensibles.
+- No exponer secretos en logs ni en mensajes de salida.
+- Verificar que archivos sensibles sigan ignorados por git.
 
-## Higiene de cambios
+## Reglas de cambios y calidad
 
-- Hacer cambios pequenos y quirurgicos.
-- No renombrar o mover archivos sin necesidad.
-- Evitar refactors masivos dentro de tareas pequenas.
-- No mezclar cambios no relacionados.
-- Preservar comportamiento fuera del alcance solicitado.
+- Realizar cambios pequenos, puntuales y trazables.
+- No mezclar cambios no relacionados en el mismo commit.
+- Para cambios de codigo, correr al menos lint y una verificacion relevante.
+- Si no se pudo ejecutar una verificacion, reportarlo explicitamente.
 
-## Politica de pruebas por cambio
+## Definition of Done
 
-Para cambios no triviales:
+Una tarea esta completa cuando:
 
-1. Ejecutar lint.
-2. Ejecutar pruebas relevantes.
-3. Para depuracion, ejecutar al menos un test unitario puntual.
-4. Reportar que se ejecuto y con que resultado.
-
-Si no hay tests, agregar cobertura minima cercana al codigo modificado.
-
-## Estructura sugerida de tests
-
-- Ubicacion: `tests/` en la raiz.
-- Nombres de archivo: `test_<unidad>.py`.
-- Nombres de pruebas: `test_<comportamiento_esperado>()`.
-- Evitar dependencia de red en tests unitarios (usar mocks cuando aplique).
-
-## Dependencias y configuracion
-
-- No agregar dependencias sin justificacion tecnica clara.
-- Si se agrega una dependencia, documentar uso y motivo.
-- Si se agrega herramienta de calidad (ruff/pytest/etc.), incluir comando en este archivo.
-
-## Criterio de finalizacion (Definition of Done)
-
-Una tarea se considera completa cuando:
-
-- El codigo afectado compila o ejecuta correctamente.
-- Lint pasa o se documenta claramente cualquier excepcion.
-- Las pruebas relevantes pasan o se explica por que no existen aun.
-- No se introducen secretos ni datos sensibles.
-- El cambio queda limitado al objetivo solicitado.
+- El cambio cumple lo pedido por el usuario.
+- El codigo afectado mantiene consistencia con el estilo del repo.
+- Los comandos de verificacion relevantes fueron ejecutados o justificados.
+- No se introdujeron secretos ni cambios colaterales innecesarios.
