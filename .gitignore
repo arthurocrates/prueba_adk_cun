@@ -1,0 +1,25 @@
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local environment variables and secrets
+.env
+*.env
+
+# ADK local artifacts
+.adk/
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
