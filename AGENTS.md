@@ -19,8 +19,10 @@ repositorio. El objetivo es mantener cambios pequenos, seguros y faciles de revi
 - `.env.example`: variables de entorno esperadas.
 - `cristina_nasa/__init__.py`: entrada del paquete.
 - `cristina_nasa/agent.py`: definicion de `root_agent` y toolsets.
-- `cristina_nasa/skills/alerta-epidemiologica/SKILL.md`: flujo de skill.
-- `cristina_nasa/skills/alerta-epidemiologica/references/criterios_riesgo.md`: criterios de riesgo.
+- `cristina_nasa/callbacks.py`: callbacks para email async.
+- `cristina_nasa/tools/smtp_email.py`: tool de email.
+- `cristina_nasa/skills/cierre-turno/SKILL.md`: skill de cierre de turno.
+- `cristina_nasa/skills/alerta-epidemiologica/SKILL.md`: skill de alertas epidemiologicas.
 
 ## Reglas Cursor y Copilot
 

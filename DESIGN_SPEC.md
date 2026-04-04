@@ -34,7 +34,8 @@ Agente ADK especializado en el caso práctico de Cierre de Turno Clínico para l
 ### Custom Tools
 | Tool | Purpose |
 |------|---------|
-| enviar_correo_smtp | Envío de reportes por email via SMTP |
+| solicitar_envio_email | Marca solicitud de email (envío real via callback async) |
+| enviar_correo_smtp | Envío real de reportes por email via SMTP (usado por callback) |
 
 ## Constraints & Safety Rules
 

@@ -200,36 +200,25 @@ prueba_adk_cun/
 ├── use_cases/
 │   └── cierre_turno.md   # Documentación del caso práctico
 ├── tests/
-│   ├── eval/             # Configuración de evaluación
-│   │   ├── eval_config.json
-│   │   └── evalsets/
-│   │       └── cierre_turno.json
 │   ├── conftest.py
-│   ├── test_skill_cierre_turno.py
 │   ├── test_security.py
 │   └── test_error_handling.py
 └── cristina_nasa/
     ├── __init__.py
     ├── agent.py           # Definición del root_agent
-    ├── tools/
-    │   ├── __init__.py
-    │   └── smtp_email.py # Herramienta de email SMTP
-    ├── security/
-    │   ├── filesystem_security.py
-    │   ├── query_builder.py
-    │   └── report_sanitizer.py
+    ├── callbacks.py       # after_agent_callback para email async
+    └── tools/
+        ├── __init__.py
+        └── smtp_email.py # Herramienta de email SMTP
     └── skills/
         ├── alerta-epidemiologica/
         │   ├── SKILL.md
         │   └── references/
         │       └── criterios_riesgo.md
-        ├── cierre-turno/  # Skill de cierre de turno (ADK)
-        │   ├── SKILL.md
-        │   └── references/
-        │       └── estructura_reporte.md
-        └── cierre_turno/   # Módulo Python helper para tests
-            ├── __init__.py
-            └── report_generator.py
+        └── cierre-turno/  # Skill de cierre de turno (ADK)
+            ├── SKILL.md
+            └── references/
+                └── estructura_reporte.md
 ```
 
 ## Licencia
