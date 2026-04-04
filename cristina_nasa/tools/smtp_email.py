@@ -42,8 +42,8 @@ def enviar_correo_smtp(destinatario: str, asunto: str, cuerpo: str) -> str:
         return f"Correo enviado exitosamente a {destinatario}."
 
     except smtplib.SMTPAuthenticationError:
-        return "Error de autenticación SMTP: Credenciales incorrectas o cuenta requiere contraseña de aplicación."
+        return "Error de autenticacion SMTP: Credenciales incorrectas o cuenta requiere contrasena de aplicacion."
     except ConnectionRefusedError:
-        return "Error de conexión SMTP: No se pudo conectar al servidor de correo."
+        return "Error de conexion SMTP: No se pudo conectar al servidor de correo."
     except Exception as e:
         return f"Error al enviar correo: {str(e)}"

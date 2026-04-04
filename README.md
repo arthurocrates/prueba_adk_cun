@@ -1,10 +1,10 @@
 # prueba_adk_cun
 
-Agente ADK (Google Agent Development Kit) con herramientas MCP y skills especializados para análisis sanitario urbano.
+Agente ADK (Google Agent Development Kit) especializado en cierre de turno clínico para clínicas ambulatorias.
 
 ## Descripción
 
-Agente conversacional construido con Google ADK que integra múltiples herramientas (Supabase, filesystem, weather, Google Search) y un skill especializado en alerta epidemiológica urbana. Responde preguntas y assists en evaluación de riesgo sanitario.
+Agente conversacional construido con Google ADK que integra múltiples herramientas (Supabase, Filesystem, Weather, Google Search) y skills especializados en cierre de turno clínico y alerta epidemiológica. Resuelve el caso práctico de automatización del cierre de turno diario con un solo prompt.
 
 ## Requisitos
 
@@ -83,11 +83,11 @@ curl -s -X POST https://adk.arturocrespo.com/run \
 
 | Herramienta | Tipo | Descripción |
 |-------------|------|-------------|
-| Supabase | MCP | Acceso a base de datos del proyecto |
-| Filesystem | MCP | Lectura/escritura de archivos locales |
+| Supabase | MCP | Acceso a base de datos del proyecto (turnos, pacientes, inventario) |
+| Filesystem | MCP | Lectura/escritura de archivos locales (reportes) |
 | Weather | MCP | Datos meteorológicos (n8n MCP server) |
-| Google Search | ADK builtin | Búsqueda web |
-| Alerta Epidemiológica | Skill | Evaluación de riesgo sanitario urbano |
+| Google Search | ADK builtin | Búsqueda de alertas epidemiológicas |
+| Email SMTP | Function tool | Envío de reportes por correo electrónico |
 
 ## Skill: Alerta Epidemiológica
 
@@ -117,6 +117,29 @@ Skill especializado para analizar alertas epidemiológicas y sanitarias en ciuda
 | **Crítico** | Propagación extensa/acelerada con afectación severa de servicios esenciales |
 
 **Nota:** Este skill no fornece diagnóstico clínico individual ni reemplaza indicación médica profesional.
+
+## Skill: Cierre de Turno Clínico
+
+Skill especializado para generar el cierre de turno diario automatizado.
+
+### Flujo de trabajo
+
+1. Solicita nombre de clínica (si no se proporcionó)
+2. Consulta base de datos: turno del día, pacientes, diagnósticos
+3. Consulta stock de medicamentos y consumo
+4. Busca alertas epidemiológicas via Google Search
+5. Obtiene clima actual via Weather MCP
+6. Calcula proyecciones de stock
+7. Genera reporte en `/workspace/cierre_YYYY-MM-DD.md`
+8. Envía reporte por correo si se solicita
+
+### Caso práctico
+
+```
+"Genera el cierre del turno de hoy para la clínica Centro Médico Norte"
+```
+
+Ver documentación completa en `/use_cases/cierre_turno.md`.
 
 ## Desarrollo
 
@@ -154,18 +177,44 @@ Consultar [ADK Deploy Guide](https://google.github.io/adk-docs/deploy/) para des
 prueba_adk_cun/
 ├── README.md
 ├── AGENTS.md              # Reglas para agentes de código
+├── DESIGN_SPEC.md         # Especificación del diseño
 ├── .env.example
 ├── .gitignore
 ├── pyproject.toml
 ├── workspace/              # Directorio sandbox para filesystem MCP
+├── use_cases/
+│   └── cierre_turno.md   # Documentación del caso práctico
+├── tests/
+│   ├── eval/             # Configuración de evaluación
+│   │   ├── eval_config.json
+│   │   └── evalsets/
+│   │       └── cierre_turno.json
+│   ├── conftest.py
+│   ├── test_skill_cierre_turno.py
+│   ├── test_security.py
+│   └── test_error_handling.py
 └── cristina_nasa/
     ├── __init__.py
     ├── agent.py           # Definición del root_agent
+    ├── tools/
+    │   ├── __init__.py
+    │   └── smtp_email.py # Herramienta de email SMTP
+    ├── security/
+    │   ├── filesystem_security.py
+    │   ├── query_builder.py
+    │   └── report_sanitizer.py
     └── skills/
-        └── alerta-epidemiologica/
-            ├── SKILL.md
-            └── references/
-                └── criterios_riesgo.md
+        ├── alerta-epidemiologica/
+        │   ├── SKILL.md
+        │   └── references/
+        │       └── criterios_riesgo.md
+        ├── cierre-turno/  # Skill de cierre de turno (ADK)
+        │   ├── SKILL.md
+        │   └── references/
+        │       └── estructura_reporte.md
+        └── cierre_turno/   # Módulo Python helper para tests
+            ├── __init__.py
+            └── report_generator.py
 ```
 
 ## Licencia

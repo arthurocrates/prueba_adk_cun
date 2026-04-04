@@ -84,8 +84,7 @@ Usar preferentemente comandos con `uv run`.
 - Filtrado por nombre: `uv run pytest -k "keyword"`
 - Debug rapido: `uv run pytest -x -vv`
 
-Nota: hoy no se observa carpeta `tests/` en el repo. Los comandos de test puntual se
-mantienen como convencion para cuando existan pruebas.
+Carpeta tests/ existe con tests automatizados. Verificar con `uv run pytest tests/`.
 
 ## Convenciones de estilo de codigo
 

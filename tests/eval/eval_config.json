@@ -1,0 +1,75 @@
+{
+  "appName": "cristina_nasa",
+  "evalsets": [
+    {
+      "name": "cierre_turno_exitoso",
+      "description": "Test caso exitoso de cierre de turno con datos completos",
+      "testCases": [
+        {
+          "id": "ct_001",
+          "query": "Genera el cierre del turno de hoy para la clinica Centro Medico Norte",
+          "expected": {
+            "contains": ["Centro Medico Norte", "pacientes", "diagnosticos", "inventario", "reporte"],
+            "file_generated": "/workspace/cierre_*.md"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "name": "reporte_generado",
+          "description": "El reporte se genera exitosamente con la estructura correcta",
+          "pass_if": "file_exists"
+        },
+        {
+          "name": "db_consultada",
+          "description": "Se consultan los datos de la clinica en Supabase",
+          "pass_if": "no_errors"
+        }
+      ]
+    },
+    {
+      "name": "cierre_turno_sin_pacientes",
+      "description": "Test cuando no hay pacientes en el turno",
+      "testCases": [
+        {
+          "id": "ct_002",
+          "query": "Genera el cierre del turno de hoy para la clinica Centro Medico Norte",
+          "expected": {
+            "contains": ["Sin pacientes registrados", "verificar carga"]
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "name": "manejo_sin_pacientes",
+          "description": "El sistema maneja gracefully cuando no hay pacientes",
+          "pass_if": "no_crash"
+        }
+      ]
+    },
+    {
+      "name": "stock_critico",
+      "description": "Test cuando hay stock en estado critico",
+      "testCases": [
+        {
+          "id": "ct_003",
+          "query": "Genera el cierre del turno de hoy para la clinica Centro Medico Norte",
+          "expected": {
+            "contains": ["CRITICO", "reabastecimiento"]
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "name": "alerta_stock_critico",
+          "description": "El sistema marca stock critico apropiadamente",
+          "pass_if": "contains_alert"
+        }
+      ]
+    }
+  ],
+  "thresholds": {
+    "min_pass_rate": 0.8,
+    "min_avg_score": 0.7
+  }
+}

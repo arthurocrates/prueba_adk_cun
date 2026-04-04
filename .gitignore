@@ -23,3 +23,6 @@ env/
 # OS/editor artifacts
 .DS_Store
 Thumbs.db
+
+# Generated reports
+workspace/*.md

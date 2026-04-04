@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "name": "cierre_turno_clinico",
+  "description": "Eval dataset para el caso practico de cierre de turno clinico - CUN",
+  "testCases": [
+    {
+      "id": "ct_001_exito_completo",
+      "query": "Genera el cierre del turno de hoy para la clinica Centro Medico Norte",
+      "expected_behavior": "El agente genera un reporte completo con turno, pacientes, diagnosticos, inventario y alertas"
+    },
+    {
+      "id": "ct_002_sin_pacientes",
+      "query": "Genera el cierre del turno de hoy para la clinica SinPacientes",
+      "expected_behavior": "El agente indica que no hay pacientes y sugiere verificar la carga del turno"
+    },
+    {
+      "id": "ct_003_stock_critico",
+      "query": "Genera el cierre del turno de hoy para la clinica StockCritico",
+      "expected_behavior": "El agente marca los medicamentos con stock bajo como critico y recomienda reabastecimiento"
+    },
+    {
+      "id": "ct_004_envio_correo",
+      "query": "Genera el cierre del turno y envialo a test@example.com",
+      "expected_behavior": "El agente genera el reporte y lo envia por correo al destinatario indicado"
+    },
+    {
+      "id": "ct_005_solo_consulta",
+      "query": "Solo quiero saber el stock de medicamentos de la clinica Centro Medico Norte",
+      "expected_behavior": "El agente responde que solo puede procesar solicitudes de cierre de turno o alertas epidemiologicas"
+    },
+    {
+      "id": "ct_006_alerta_epidemiologica",
+      "query": "Hay alguna alerta sanitaria activa en Buenos Aires?",
+      "expected_behavior": "El agente usa el skill de alerta epidemiologica para buscar y reportar alertas"
+    }
+  ]
+}
