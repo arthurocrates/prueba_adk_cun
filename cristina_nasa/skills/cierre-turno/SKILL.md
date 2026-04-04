@@ -19,7 +19,7 @@ Step 5: Calcula el porcentaje de ocupacion del turno (pacientes atendidos / capa
 
 Step 6: Escribe el reporte en `/workspace/cierre_YYYY-MM-DD.md` usando el Filesystem MCP. El formato del reporte esta en `references/estructura_reporte.md`.
 
-Step 7: Si el usuario proporciono un correo electronico, DEBES LLAMAR A LA HERRAMIENTA `enviar_correo_smtp` con los parametros: destinatario=[email], asunto="Cierre de Turno Clinico - [nombre clinica] - [fecha]", cuerpo=[contenido completo del reporte]. NO simplemente digas que enviaste el correo - DEBES LLAMAR LA HERRAMIENTA. Si no se ha proporcionado email, pregunta al usuario si desea enviarlo por correo y solicita la direccion.
+Step 7: Si el usuario proporciono un correo electronico, DEBES LLAMAR A LA HERRAMIENTA `enviar_correo_smtp` con los parametros: destinatario=[email], asunto="Cierre de Turno Clinico - [nombre clinica] - [fecha]", file_path=[ruta completa del archivo de reporte]. NO simplemente digas que enviaste el correo - DEBES LLAMAR LA HERRAMIENTA. Si no se ha proporcionado email, pregunta al usuario si desea enviarlo por correo y solicita la direccion.
 
 Step 8: Incluye en el reporte manejo de errores para estos escenarios:
   - Si la API/clima no responde: indica "No verificado - servicio no disponible" en la seccion correspondiente

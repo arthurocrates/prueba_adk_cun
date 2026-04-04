@@ -91,12 +91,7 @@ Para generar un cierre de turno:
 ```bash
 curl -s -X POST "https://adk.arturocrespo.com/run" \
   -H "Content-Type: application/json" \
-  -d '{
-    "appName": "cristina_nasa",
-    "userId": "test-final",
-    "sessionId": "633a2ce9-0957-40fa-ba5f-5456ed602222",
-    "newMessage": {"parts": [{"text": "Genera el cierre del turno de hoy para la clinica Centro Medico Norte y envialo a arthurocrates@yahoo.com"}]}
-  }'
+  -d '{"appName": "cristina_nasa", "userId": "test-user", "sessionId": "114521c8-c5e3-466d-80ac-98ba0185a1f7", "newMessage": {"parts": [{"text": "Genera el cierre del turno de hoy para la clinica Centro Medico Norte y envialo a arthurocrates@yahoo.com"}]}}'
 ```
 
 ## Herramientas disponibles

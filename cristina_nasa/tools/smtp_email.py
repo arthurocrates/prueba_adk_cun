@@ -3,14 +3,14 @@ import smtplib
 from email.message import EmailMessage
 
 
-def enviar_correo_smtp(destinatario: str, asunto: str, cuerpo: str) -> str:
+def enviar_correo_smtp(destinatario: str, asunto: str, file_path: str) -> str:
     """
     Envía un correo electrónico mediante SMTP.
 
     Args:
         destinatario: Dirección de email del destinatario.
         asunto: Asunto del mensaje.
-        cuerpo: Contenido principal del mensaje.
+        file_path: Ruta al archivo con el contenido del reporte.
 
     Returns:
         Mensaje de éxito o descripción del error.
@@ -28,6 +28,9 @@ def enviar_correo_smtp(destinatario: str, asunto: str, cuerpo: str) -> str:
         )
 
     try:
+        with open(file_path, "r") as f:
+            cuerpo = f.read()
+
         msg = EmailMessage()
         msg.set_content(cuerpo)
         msg["Subject"] = asunto
@@ -41,6 +44,8 @@ def enviar_correo_smtp(destinatario: str, asunto: str, cuerpo: str) -> str:
 
         return f"Correo enviado exitosamente a {destinatario}."
 
+    except FileNotFoundError:
+        return f"Error: No se encontró el archivo {file_path}"
     except smtplib.SMTPAuthenticationError:
         return "Error de autenticacion SMTP: Credenciales incorrectas o cuenta requiere contrasena de aplicacion."
     except ConnectionRefusedError:

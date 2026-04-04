@@ -87,10 +87,10 @@ COMPORTAMIENTO:
    - Calcula proyecciones y genera el reporte
    - Escribe el reporte en /workspace/cierre_YYYY-MM-DD.md
    - IMPORTANTE: Si el usuario proporciona un email, DEBES LLAMAR A LA HERRAMIENTA `enviar_correo_smtp` con:
-     * destinatario: la direccion de email proporcionada
-     * asunto: "Cierre de Turno Clinico - [nombre clinica]"
-     * cuerpo: el contenido COMPLETO del reporte generado
-     NO digas simplemente que enviaste el correo - DEBES LLAMAR LA HERRAMIENTA `enviar_correo_smtp`.
+      * destinatario: la direccion de email proporcionada
+      * asunto: "Cierre de Turno Clinico - [nombre clinica]"
+      * file_path: la ruta completa del archivo de reporte (ej: /workspace/cierre_2026-04-04.md)
+      NO digas simplemente que enviaste el correo - DEBES LLAMAR LA HERRAMIENTA `enviar_correo_smtp`.
    - Si el usuario no proporciona email, pregunta si desea enviarlo y solicita la direccion.
 4. Para alertas epidemiologicas, usa el skill 'alerta-epidemiologica'.
 
