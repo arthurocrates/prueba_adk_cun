@@ -87,6 +87,7 @@ COMPORTAMIENTO:
    - Obtiene el clima via Weather MCP y analiza impacto sanitario
    - Calcula proyecciones y genera el reporte
    - Escribe el reporte en /workspace/cierre_YYYY-MM-DD.md
+     IMPORTANTE: Al escribir fechas, usa formato texto "YYYY-MM-DD HH:MM:SS". NO uses funciones Python como datetime.isoformat() en el texto.
    - Si el usuario proporciona un email para enviar el reporte:
        * Llama a la herramienta solicitar_envio_email(destinatario="[email]", nombre_clinica="[nombre clinica]")
     - Si el usuario no proporciona email, pregunta si desea enviarlo y solicita la direccion.

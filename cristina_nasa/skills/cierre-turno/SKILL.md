@@ -21,6 +21,8 @@ Step 5: Calcula el porcentaje de ocupacion del turno (pacientes atendidos / capa
 
 Step 6: Escribe el reporte en `/workspace/cierre_YYYY-MM-DD.md` usando el Filesystem MCP. El formato del reporte esta en `references/estructura_reporte.md`.
 
+IMPORTANTE: Al escribir fechas en el reporte, USA formato texto simple como "YYYY-MM-DD HH:MM:SS" (ej: "2026-04-04 14:30:00"). NO uses funciones Python como datetime.isoformat(), strftime(), ni ninguna otra funcion de Python en el texto del reporte.
+
 Step 7: Si el usuario proporciono un correo electronico, DEBES LLAMAR A LA HERRAMIENTA `solicitar_envio_email` con los parametros: destinatario=[email], nombre_clinica=[nombre clinica]. NO simplemente digas que enviaste el correo - DEBES LLAMAR LA HERRAMIENTA. Si no se ha proporcionado email, pregunta al usuario si desea enviarlo por correo y solicita la direccion.
 
 Step 8: Incluye en el reporte manejo de errores para estos escenarios:
