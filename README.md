@@ -63,7 +63,17 @@ uv run adk api_server .
 
 ### API - Ejemplo de uso
 
-Realizar una consulta al agente via REST API:
+**Para producción, primero crear una sesión:**
+
+```bash
+curl -s -X POST "https://adk.arturocrespo.com/apps/cristina_nasa/users/mi-user/sessions" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+La respuesta incluirá un `sessionId` que se usará en las siguientes llamadas.
+
+**Realizar una consulta al agente via REST API:**
 
 ```bash
 curl -s -X POST "https://adk.arturocrespo.com/run" \
