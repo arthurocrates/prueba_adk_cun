@@ -36,7 +36,7 @@ filesystem_toolset = McpToolset(
             args=[
                 "-y",
                 "@modelcontextprotocol/server-filesystem",
-                "/home/liona/Desktop/prueba_mcp",
+                os.getenv("FILESYSTEM_ROOT_PATH"),
             ],
         )
     )
@@ -44,7 +44,7 @@ filesystem_toolset = McpToolset(
 
 weather_toolset = McpToolset(
     connection_params=StreamableHTTPConnectionParams(
-        url="https://n8n.mnml.co.in/mcp/e12d73ee-b9ad-419d-b742-c117b6d8b6f7",
+        url=os.getenv("WEATHER_MCP_URL"),
     )
 )
 

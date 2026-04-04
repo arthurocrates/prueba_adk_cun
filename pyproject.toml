@@ -1,0 +1,16 @@
+[project]
+name = "prueba_adk_cun"
+version = "0.1.0"
+description = "Agente ADK con herramientas MCP y skills especializados para análisis sanitario urbano"
+requires-python = ">=3.10"
+dependencies = [
+    "google-adk>=1.0.0",
+    "mcp>=1.0.0",
+]
+
+[tool.uv]
+dev-dependencies = []
+
+[tool.adk]
+agent_module = "testo.agent"
+agent_name = "testo"
