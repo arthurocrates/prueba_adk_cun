@@ -12,5 +12,5 @@ dependencies = [
 dev-dependencies = []
 
 [tool.adk]
-agent_module = "testo.agent"
-agent_name = "testo"
+agent_module = "cristina_nasa.agent"
+agent_name = "cristina_nasa"

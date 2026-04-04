@@ -10,7 +10,10 @@ from google.adk.tools.mcp_tool.mcp_session_manager import (
     StreamableHTTPConnectionParams,
 )
 from google.adk.tools.skill_toolset import SkillToolset
+from google.adk.tools.function_tool import FunctionTool
 from mcp import StdioServerParameters
+
+from cristina_nasa.tools import enviar_correo_smtp
 
 
 supabase_project_ref = os.getenv("SUPABASE_PROJECT_REF")
@@ -54,17 +57,19 @@ alerta_epidemiologica_skill = load_skill_from_dir(
 
 skills_toolset = SkillToolset(skills=[alerta_epidemiologica_skill])
 google_search_tool = GoogleSearchTool(bypass_multi_tools_limit=True)
+email_tool = FunctionTool(enviar_correo_smtp)
 
 root_agent = Agent(
-    model='gemini-2.5-flash',
-    name='root_agent',
-    description='A helpful assistant for user questions.',
-    instruction='Answer user questions to the best of your knowledge',
+    model="gemini-2.5-flash",
+    name="agent_name",
+    description="A helpful assistant for user questions.",
+    instruction="Answer user questions to the best of your knowledge",
     tools=[
         supabase_toolset,
         filesystem_toolset,
         weather_toolset,
         skills_toolset,
         google_search_tool,
+        email_tool,
     ],
 )

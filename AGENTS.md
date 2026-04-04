@@ -8,8 +8,8 @@ repositorio. El objetivo es mantener cambios pequenos, seguros y faciles de revi
 ## Alcance del repositorio
 
 - Proyecto ADK en Python orientado a analisis sanitario urbano.
-- Modulo principal en `testo/agent.py`.
-- Skill local en `testo/skills/alerta-epidemiologica/`.
+- Modulo principal en `cristina_nasa/agent.py`.
+- Skill local en `cristina_nasa/skills/alerta-epidemiologica/`.
 - Documentacion base en `README.md`.
 
 ## Estructura relevante
@@ -17,10 +17,10 @@ repositorio. El objetivo es mantener cambios pequenos, seguros y faciles de revi
 - `README.md`: instalacion, uso y comandos principales.
 - `AGENTS.md`: politicas para agentes.
 - `.env.example`: variables de entorno esperadas.
-- `testo/__init__.py`: entrada del paquete.
-- `testo/agent.py`: definicion de `root_agent` y toolsets.
-- `testo/skills/alerta-epidemiologica/SKILL.md`: flujo de skill.
-- `testo/skills/alerta-epidemiologica/references/criterios_riesgo.md`: criterios de riesgo.
+- `cristina_nasa/__init__.py`: entrada del paquete.
+- `cristina_nasa/agent.py`: definicion de `root_agent` y toolsets.
+- `cristina_nasa/skills/alerta-epidemiologica/SKILL.md`: flujo de skill.
+- `cristina_nasa/skills/alerta-epidemiologica/references/criterios_riesgo.md`: criterios de riesgo.
 
 ## Reglas Cursor y Copilot
 
@@ -48,7 +48,7 @@ respetarse junto con este documento.
 - Instalar dependencias: `uv sync`.
 - Configurar variables en `.env` segun `.env.example`.
 
-Variables de entorno observadas como necesarias para `testo/agent.py`:
+Variables de entorno observadas como necesarias para `cristina_nasa/agent.py`:
 
 - `SUPABASE_PROJECT_REF`
 - `SUPABASE_ACCESS_TOKEN`
@@ -57,7 +57,7 @@ Variables de entorno observadas como necesarias para `testo/agent.py`:
 ## Comandos de ejecucion del agente
 
 - Playground web local: `uv run adk web .`
-- Chat por CLI: `uv run adk run testo`
+- Chat por CLI: `uv run adk run cristina_nasa`
 - API server local: `uv run adk api_server .`
 
 ## Build, lint y tests
@@ -66,7 +66,7 @@ Usar preferentemente comandos con `uv run`.
 
 ### Build / verificacion rapida
 
-- Compilar sintaxis del modulo principal: `uv run python -m compileall testo`
+- Compilar sintaxis del modulo principal: `uv run python -m compileall cristina_nasa`
 
 ### Lint
 
@@ -131,7 +131,7 @@ mantienen como convencion para cuando existan pruebas.
 
 ## Convenciones ADK especificas
 
-- Mantener la definicion de tools en `testo/agent.py` coherente con el entorno.
+- Mantener la definicion de tools en `cristina_nasa/agent.py` coherente con el entorno.
 - Si se agregan tools MCP, documentar comando/endpoint y requisitos de variables.
 - Si se agregan skills, incluir `SKILL.md` y referencias minimas verificables.
 - No cambiar modelo del agente sin solicitud explicita del usuario.

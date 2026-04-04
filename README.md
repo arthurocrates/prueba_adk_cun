@@ -52,7 +52,7 @@ uv run adk web .
 ### Chat por CLI
 
 ```bash
-uv run adk run testo
+uv run adk run cristina_nasa
 ```
 
 ### API server local (FastAPI)
@@ -69,7 +69,7 @@ Realizar una consulta al agente via REST API:
 curl -s -X POST https://adk.arturocrespo.com/run \
   -H "Content-Type: application/json" \
   -d '{
-    "appName":"testo",
+    "appName":"cristina_nasa",
     "userId":"test-user",
     "sessionId":"fda88b71-6eb0-471a-8d33-5c2b6b5fdb22",
     "newMessage":{
@@ -123,7 +123,7 @@ Skill especializado para analizar alertas epidemiológicas y sanitarias en ciuda
 ### Verificación de sintaxis
 
 ```bash
-uv run python -m compileall testo
+uv run python -m compileall cristina_nasa
 ```
 
 ### Lint
@@ -158,7 +158,7 @@ prueba_adk_cun/
 ├── .gitignore
 ├── pyproject.toml
 ├── workspace/              # Directorio sandbox para filesystem MCP
-└── testo/
+└── cristina_nasa/
     ├── __init__.py
     ├── agent.py           # Definición del root_agent
     └── skills/
