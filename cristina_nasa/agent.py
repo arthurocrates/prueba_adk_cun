@@ -10,10 +10,9 @@ from google.adk.tools.mcp_tool.mcp_session_manager import (
     StreamableHTTPConnectionParams,
 )
 from google.adk.tools.skill_toolset import SkillToolset
-from google.adk.tools.function_tool import FunctionTool
 from mcp import StdioServerParameters
 
-from cristina_nasa.tools import enviar_correo_smtp
+from cristina_nasa.callbacks import after_agent_callback_async_email
 
 
 supabase_project_ref = os.getenv("SUPABASE_PROJECT_REF")
@@ -66,7 +65,6 @@ cierre_turno_skill = load_skill_from_dir(
 
 skills_toolset = SkillToolset(skills=[alerta_epidemiologica_skill, cierre_turno_skill])
 google_search_tool = GoogleSearchTool(bypass_multi_tools_limit=True)
-email_tool = FunctionTool(enviar_correo_smtp)
 
 root_agent = Agent(
     model="gemini-2.5-flash",
@@ -86,11 +84,11 @@ COMPORTAMIENTO:
    - Obtiene el clima via Weather MCP y analiza impacto sanitario
    - Calcula proyecciones y genera el reporte
    - Escribe el reporte en /workspace/cierre_YYYY-MM-DD.md
-   - IMPORTANTE: Si el usuario proporciona un email, DEBES LLAMAR A LA HERRAMIENTA `enviar_correo_smtp` con:
-      * destinatario: la direccion de email proporcionada
-      * asunto: "Cierre de Turno Clinico - [nombre clinica]"
-      * file_path: la ruta completa del archivo de reporte (ej: /workspace/cierre_2026-04-04.md)
-      NO digas simplemente que enviaste el correo - DEBES LLAMAR LA HERRAMIENTA `enviar_correo_smtp`.
+   - Si el usuario proporciona un email para enviar el reporte:
+      * Escribe en session.state: state["email_requested"] = True
+      * Escribe en session.state: state["email_destinatario"] = "[email proporcionado]"
+      * Escribe en session.state: state["report_file_path"] = "/workspace/cierre_YYYY-MM-DD.md"
+      * Escribe en session.state: state["report_asunto"] = "Cierre de Turno Clinico - [nombre clinica]"
    - Si el usuario no proporciona email, pregunta si desea enviarlo y solicita la direccion.
 4. Para alertas epidemiologicas, usa el skill 'alerta-epidemiologica'.
 
@@ -118,6 +116,6 @@ Always respond in Spanish.""",
         weather_toolset,
         skills_toolset,
         google_search_tool,
-        email_tool,
     ],
+    after_agent_callback=after_agent_callback_async_email,
 )
