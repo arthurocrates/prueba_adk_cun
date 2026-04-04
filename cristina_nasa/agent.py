@@ -3,6 +3,7 @@ import pathlib
 
 from google.adk.agents.llm_agent import Agent
 from google.adk.skills import load_skill_from_dir
+from google.adk.tools.function_tool import FunctionTool
 from google.adk.tools.google_search_tool import GoogleSearchTool
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import (
@@ -13,6 +14,7 @@ from google.adk.tools.skill_toolset import SkillToolset
 from mcp import StdioServerParameters
 
 from cristina_nasa.callbacks import after_agent_callback_async_email
+from cristina_nasa.tools.smtp_email import solicitar_envio_email
 
 
 supabase_project_ref = os.getenv("SUPABASE_PROJECT_REF")
@@ -85,11 +87,8 @@ COMPORTAMIENTO:
    - Calcula proyecciones y genera el reporte
    - Escribe el reporte en /workspace/cierre_YYYY-MM-DD.md
    - Si el usuario proporciona un email para enviar el reporte:
-      * Escribe en session.state: state["email_requested"] = True
-      * Escribe en session.state: state["email_destinatario"] = "[email proporcionado]"
-      * Escribe en session.state: state["report_file_path"] = "/workspace/cierre_YYYY-MM-DD.md"
-      * Escribe en session.state: state["report_asunto"] = "Cierre de Turno Clinico - [nombre clinica]"
-   - Si el usuario no proporciona email, pregunta si desea enviarlo y solicita la direccion.
+       * Llama a la herramienta solicitar_envio_email(destinatario="[email]", nombre_clinica="[nombre clinica]")
+    - Si el usuario no proporciona email, pregunta si desea enviarlo y solicita la direccion.
 4. Para alertas epidemiologicas, usa el skill 'alerta-epidemiologica'.
 
 MANEJO DE ERRORES:
@@ -116,6 +115,7 @@ Always respond in Spanish.""",
         weather_toolset,
         skills_toolset,
         google_search_tool,
+        FunctionTool(solicitar_envio_email),
     ],
     after_agent_callback=after_agent_callback_async_email,
 )

@@ -1,8 +1,33 @@
 import os
 import smtplib
-from email.message import EmailMessage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+
+
+_email_requested = False
+_email_destinatario = ""
+_email_asunto = ""
+
+
+def solicitar_envio_email(destinatario: str, nombre_clinica: str) -> str:
+    """
+    Solicita el envío asíncrono de email con el reporte de cierre de turno.
+
+    Esta función solo marca la solicitud - el envío real se hace después
+    de que el agente termina, en el callback.
+
+    Args:
+        destinatario: Dirección de email del destinatario.
+        nombre_clinica: Nombre de la clínica para el asunto.
+
+    Returns:
+        Mensaje de confirmación de solicitud registrada.
+    """
+    global _email_requested, _email_destinatario, _email_asunto
+    _email_requested = True
+    _email_destinatario = destinatario
+    _email_asunto = f"Cierre de Turno Clinico - {nombre_clinica}"
+    return f"Solicitud de email registrada para {destinatario}"
 
 
 def enviar_correo_smtp(destinatario: str, asunto: str, file_path: str) -> str:
@@ -76,20 +101,19 @@ def generar_resumen(contenido: str) -> str:
     """
     lineas = contenido.split("\n")
     resumen = []
-    seccion_actual = ""
+    skip_next_divider = False
 
-    for linea in lineas:
+    for i, linea in enumerate(lineas):
         linea = linea.strip()
         if not linea:
             continue
         if linea.startswith("# "):
             resumen.append(f"\n{linea}\n{'=' * len(linea)}")
         elif linea.startswith("## "):
-            resumen.append(f"\n{linea}\n{'-' * len(linea)}")
-            seccion_actual = linea.replace("## ", "").strip()
-        elif linea.startswith("|") and "|" in linea:
-            if seccion_actual and not resumen[-1].endswith(":"):
-                resumen.append(f"  • {seccion_actual}")
+            resumen.append(f"\n{linea}")
+            skip_next_divider = True
+        elif linea == "---" and skip_next_divider:
+            skip_next_divider = False
             continue
         elif linea.startswith("-"):
             resumen.append(f"  {linea}")
