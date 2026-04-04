@@ -2,6 +2,11 @@ import pytest
 from unittest.mock import MagicMock
 import os
 
+os.environ.setdefault("SUPABASE_PROJECT_REF", "test_project")
+os.environ.setdefault("SUPABASE_ACCESS_TOKEN", "test_token")
+os.environ.setdefault("FILESYSTEM_ROOT_PATH", "./workspace")
+os.environ.setdefault("WEATHER_MCP_URL", "https://test.mcp.com")
+
 
 @pytest.fixture
 def mock_supabase_mcp():
