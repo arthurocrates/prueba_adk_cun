@@ -66,16 +66,26 @@ uv run adk api_server .
 Realizar una consulta al agente via REST API:
 
 ```bash
-curl -s -X POST https://adk.arturocrespo.com/run \
+curl -s -X POST "https://adk.arturocrespo.com/run" \
   -H "Content-Type: application/json" \
   -d '{
-    "appName":"cristina_nasa",
-    "userId":"test-user",
-    "sessionId":"fda88b71-6eb0-471a-8d33-5c2b6b5fdb22",
-    "newMessage":{
-      "parts":[{"text":"¿Cómo estás?"}],
-      "role":"user"
-    }
+    "appName": "cristina_nasa",
+    "userId": "test-final",
+    "sessionId": "633a2ce9-0957-40fa-ba5f-5456ed602222",
+    "newMessage": {"parts": [{"text": "Hola, ¿como estas?"}]}
+  }'
+```
+
+Para generar un cierre de turno:
+
+```bash
+curl -s -X POST "https://adk.arturocrespo.com/run" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "appName": "cristina_nasa",
+    "userId": "test-final",
+    "sessionId": "633a2ce9-0957-40fa-ba5f-5456ed602222",
+    "newMessage": {"parts": [{"text": "Genera el cierre del turno de hoy para la clinica Centro Medico Norte y envialo a arthurocrates@yahoo.com"}]}
   }'
 ```
 
