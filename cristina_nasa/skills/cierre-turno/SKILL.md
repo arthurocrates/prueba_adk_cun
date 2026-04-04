@@ -13,6 +13,8 @@ Step 2: Consulta la base de datos (Supabase MCP) para obtener:
 
 Step 3: Usa la herramienta de busqueda web (Google Search) para consultar alertas epidemiologicas o sanitarias en la ciudad/region de la clinica. Keywords: "alerta sanitaria [ciudad]", "epidemiologico [region]", "brote [ciudad] hoy".
 
+IMPORTANTE: Cuando la herramienta de busqueda retorne resultados, USA SOLO el texto visible de los snippets de busqueda. IGNORA toda metadata de grounding como: groundingChunks, groundingSupports, URIs, indices de chunks, searchEntryPoint, o cualquier estructura adicional. CONCENTRATE UNICAMENTE en el contenido textual de los resultados de busqueda.
+
 Step 4: Usa la herramienta MCP de clima (Weather) para obtener el clima actual de la ciudad y analizar si condiciones climaticas pueden afectar la situacion sanitaria (ej: lluvias favoricen dengue, calor favorece golpe de calor, etc).
 
 Step 5: Calcula el porcentaje de ocupacion del turno (pacientes atendidos / capacidad estimada) y proyecta el stock para el dia siguiente (stock_actual - consumido_hoy).

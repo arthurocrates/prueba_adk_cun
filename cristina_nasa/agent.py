@@ -83,6 +83,7 @@ COMPORTAMIENTO:
    - Solicita el nombre de la clinica si no la proporciono
    - Consulta la DB via Supabase MCP para obtener datos del turno, pacientes, diagnosticos e inventario
    - Busca alertas sanitarias via Google Search
+     IMPORTANTE: Cuando Google Search retorne resultados con metadata de grounding (groundingChunks, groundingSupports, URIs, etc.), USA SOLO el texto visible de los snippets. IGNORA toda metadata adicional.
    - Obtiene el clima via Weather MCP y analiza impacto sanitario
    - Calcula proyecciones y genera el reporte
    - Escribe el reporte en /workspace/cierre_YYYY-MM-DD.md

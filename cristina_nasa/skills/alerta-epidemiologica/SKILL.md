@@ -3,6 +3,8 @@ name: alerta-epidemiologica
 description: Analiza alertas epidemiologicas y sanitarias en ciudades y propone acciones priorizadas.
 ---
 
+NOTA sobre uso de herramientas: Cuando uses Google Search o cualquier herramienta que retorne resultados con metadata de grounding (groundingChunks, groundingSupports, URIs, indices, searchEntryPoint), USA SOLO el texto visible de los snippets. IGNORA toda metadata adicional.
+
 Step 1: Revisa `references/criterios_riesgo.md` para orientar la clasificacion inicial del riesgo.
 Step 2: Identifica la ciudad, periodo y tipo de evento sanitario reportado por el usuario.
 Step 3: Si faltan datos criticos (fuente, tendencia, poblacion afectada), solicita esos datos antes de concluir.
