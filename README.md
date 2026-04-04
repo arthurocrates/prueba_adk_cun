@@ -31,6 +31,12 @@ SUPABASE_ACCESS_TOKEN=tu_access_token
 
 # Google AI (opcional, depende del modo de autenticación)
 GOOGLE_API_KEY=tu_api_key
+
+# Filesystem MCP - directorio limitado para acceso a archivos
+FILESYSTEM_ROOT_PATH=./workspace
+
+# Weather MCP (n8n)
+WEATHER_MCP_URL=tu_weather_mcp_url
 ```
 
 Ver `.env.example` para referencia.
@@ -53,6 +59,24 @@ uv run adk run testo
 
 ```bash
 uv run adk api_server .
+```
+
+### API - Ejemplo de uso
+
+Realizar una consulta al agente via REST API:
+
+```bash
+curl -s -X POST https://adk.arturocrespo.com/run \
+  -H "Content-Type: application/json" \
+  -d '{
+    "appName":"testo",
+    "userId":"test-user",
+    "sessionId":"fda88b71-6eb0-471a-8d33-5c2b6b5fdb22",
+    "newMessage":{
+      "parts":[{"text":"¿Cómo estás?"}],
+      "role":"user"
+    }
+  }'
 ```
 
 ## Herramientas disponibles
@@ -132,6 +156,8 @@ prueba_adk_cun/
 ├── AGENTS.md              # Reglas para agentes de código
 ├── .env.example
 ├── .gitignore
+├── pyproject.toml
+├── workspace/              # Directorio sandbox para filesystem MCP
 └── testo/
     ├── __init__.py
     ├── agent.py           # Definición del root_agent
